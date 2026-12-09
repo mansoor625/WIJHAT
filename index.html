@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وِجهتي (Wijhati) — الموسوعة والاختبار التدرّجي والجهات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070e1a;
+      --bg-card: rgba(15, 29, 54, 0.92);
+      --bg-card-soft: rgba(9, 18, 34, 0.75);
+      --gold: #f5b727;
+      --gold-soft: rgba(245, 183, 39, 0.14);
+      --gold-border: rgba(245, 183, 39, 0.36);
+      --text: #f8fafc;
+      --muted: #b4c2d8;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #16315e 0%, var(--bg-dark) 58%, #040811 100%);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(75px);
+      opacity: 0.3;
+      will-change: transform;
+    }
+
+    .glow-gold {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(245, 183, 39, 0.36), transparent 70%);
+      top: 8%;
+      left: -80px;
+      animation: floatSlow 11s ease-in-out infinite alternate;
+    }
+
+    .glow-blue {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(44, 123, 229, 0.3), transparent 70%);
+      bottom: 6%;
+      right: -110px;
+      animation: floatSlowReverse 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 28px) scale(1.08); }
+    }
+
+    @keyframes floatSlowReverse {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-30px, -24px) scale(1.06); }
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .anim-step {
+      animation: fadeUpIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 14, 26, 0.88);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--gold-border);
+      display: none;
+    }
+
+    .brand-logo-img.loaded {
+      display: block;
+    }
+
+    .brand-fallback {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #e09900);
+      color: var(--bg-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-fallback.hidden {
+      display: none;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.12rem;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e29c05);
+      color: var(--bg-dark);
+      box-shadow: 0 10px 24px rgba(245, 183, 39, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+    }
+
+    .hero {
+      padding: 50px 0 30px;
+    }
+
+    .hero-stagger > * {
+      animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-stagger > *:nth-child(2) { animation-delay: 0.08s; }
+    .hero-stagger > *:nth-child(3) { animation-delay: 0.16s; }
+    .hero-stagger > *:nth-child(4) { animation-delay: 0.24s; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 860px;
+      margin-bottom: 22px;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.36rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-gold {
+      border-color: var(--gold-border);
+    }
+
+    /* Quiz */
+    .stage-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: translateX(-4px);
+    }
+
+    .prob-row {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 10px;
+      animation: fadeUpIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .prob-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .prob-score {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.02rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold), #ffd36b);
+      border-radius: 999px;
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Controls & Grid */
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 440px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 14, 26, 0.85);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .f-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .f-btn.active,
+    .f-btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+      border-color: var(--gold);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeUpIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+    }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .step-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-unverified {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Calculator */
+    .inputs-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 14, 26, 0.85);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+    }
+
+    .calc-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+    }
+
+    .calc-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .team-card strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .team-card span {
+      font-size: 0.84rem;
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0d1b32;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .info-block {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .info-block h4 {
+      color: var(--gold);
+      font-size: 0.94rem;
+      margin-bottom: 5px;
+    }
+
+    .info-block p {
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow glow-gold" aria-hidden="true"></div>
+  <div class="ambient-glow glow-blue" aria-hidden="true"></div>
+
+  <header id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="شعار وِجهتي" class="brand-logo-img" id="brandLogoImg" />
+        <div class="brand-fallback" id="brandFallback">و</div>
+        <div>
+          <strong>وِجهتي | Wijhati</strong>
+          <span>إرشاد أكاديمي ومهني موثق</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#quiz" class="nav-link">الاختبار التدرّجي</a>
+        <a href="#directory" class="nav-link">الكليات والتخصصات والجهات</a>
+        <a href="#calc" class="nav-link">حاسبة الموزونة</a>
+        <a href="#team" class="nav-link">الفريق</a>
+      </nav>
+      <a href="#quiz" class="btn btn-gold">ابدأ الاختبار</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-stagger">
+        <div class="badge">منع 100% للمعلومات غير المؤكدة • اختبار تدرّجي واحتمالات مرتبة</div>
+        <h1>اختر مسارك بوضوح و<span>معلومات مؤكدة فقط</span></h1>
+        <p>
+          دليل وتجربة تفاعلية في منصة <strong>وِجهتي</strong> تشمل الكليات والتخصصات، والجهات التي تعتمد اختبار <strong>STEP</strong> مثل جامعة الملك فهد للبترول والمعادن وجامعة الملك عبدالعزيز، والكليات العسكرية والتقنية والصناعية والمعاهد، مع اختبار تدرّجي من العام إلى الخاص يرتّب النتائج من الأعلى نسبة ملاءمة إلى الأقل.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#quiz" class="btn btn-gold">ابدأ اختبار الميول التدرّجي</a>
+          <a href="#directory" class="btn btn-outline">تصفح الكليات والتخصصات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progressive Quiz -->
+    <section id="quiz" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>اختبار الميول التدرّجي وحساب الاحتمالات (من العام إلى الخاص)</h2>
+          <p>يبدأ السؤال الأول بتحديد المسار العام، ثم ينتقل لأسئلة أضيق لحساب احتمالات الملاءمة وترتيب النتائج من الأعلى إلى الأقل.</p>
+        </div>
+        <div class="panel panel-gold" id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- Directory -->
+    <section id="directory" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>الكليات والتخصصات والجهات في المملكة</h2>
+          <p>يمكنك التصفية حسب الفئة أو البحث بالاسم، مع توضيح الجهات المرتبطة باختبار STEP؛ وأي نسبة موزونة أو درجة قبول غير مؤكدة رسمياً لا تُخَمّن وتظهر كـ «بانتظار اعتماد البيانات الرسمية المؤكدة».</p>
+        </div>
+
+        <div class="controls-row">
+          <input type="search" id="searchInput" class="search-input" placeholder="ابحث باسم كلية أو تخصص أو جهة أو STEP..." />
+          <div class="filter-bar" id="filterBar"></div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Weighted Calculator -->
+    <section id="calc" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>حاسبة النسبة الموزونة</h2>
+          <p>احسب نسبتك الموزونة وفق الأوزان التي تدخلها.</p>
+        </div>
+        <div class="panel">
+          <div class="inputs-3">
+            <div class="field">
+              <label for="inQudrat">القدرات (%)</label>
+              <input type="number" id="inQudrat" min="0" max="100" step="0.01" value="85" />
+            </div>
+            <div class="field">
+              <label for="inTahsili">التحصيلي (%)</label>
+              <input type="number" id="inTahsili" min="0" max="100" step="0.01" value="85" />
+            </div>
+            <div class="field">
+              <label for="inSchool">المدرسة (%)</label>
+              <input type="number" id="inSchool" min="0" max="100" step="0.01" value="95" />
+            </div>
+          </div>
+
+          <div class="inputs-3">
+            <div class="field">
+              <label for="wQudrat">وزن القدرات (%)</label>
+              <input type="number" id="wQudrat" min="0" max="100" step="1" value="30" />
+            </div>
+            <div class="field">
+              <label for="wTahsili">وزن التحصيلي (%)</label>
+              <input type="number" id="wTahsili" min="0" max="100" step="1" value="40" />
+            </div>
+            <div class="field">
+              <label for="wSchool">وزن المدرسة (%)</label>
+              <input type="number" id="wSchool" min="0" max="100" step="1" value="30" />
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted);">النسبة الموزونة المحسوبة</div>
+              <div class="calc-num" id="calcResult">88.00%</div>
+              <div id="calcStatus" style="font-size: 0.84rem; color: var(--muted);">مجموع الأوزان: 100%</div>
+            </div>
+            <button class="btn btn-gold" id="recalcBtn">تحديث النتيجة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>فريق مشروع وِجهتي</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card"><strong>أنس</strong><span>فريق وِجهتي</span></div>
+          <div class="team-card"><strong>منصور</strong><span>فريق وِجهتي</span></div>
+          <div class="team-card"><strong>زهير</strong><span>فريق وِجهتي</span></div>
+          <div class="team-card"><strong>محمد</strong><span>فريق وِجهتي</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <span class="tag" id="mGroup"></span>
+          <h3 id="mTitle" style="font-size: 1.28rem; margin-top: 6px;"></h3>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="info-block">
+        <h4>نبذة تعريفية</h4>
+        <p id="mDesc"></p>
+      </div>
+
+      <div class="info-block">
+        <h4>اختبار STEP ومتطلبات القبول والدرجات الموزونة</h4>
+        <p id="mStepAndScores"></p>
+      </div>
+
+      <div class="info-block">
+        <h4>حالة التحقق والمرجع الرسمي</h4>
+        <p id="mSource"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="reveal">
+    <div class="container">
+      <strong>وِجهتي (Wijhati)</strong> • أنس، منصور، زهير، ومحمد
+    </div>
+  </footer>
+
+  <script>
+    const logoImg = document.getElementById("brandLogoImg");
+    const logoFallback = document.getElementById("brandFallback");
+    logoImg.addEventListener("load", () => {
+      logoImg.classList.add("loaded");
+      logoFallback.classList.add("hidden");
+    });
+    logoImg.addEventListener("error", () => {
+      logoImg.classList.remove("loaded");
+      logoFallback.classList.remove("hidden");
+    });
+
+    const siteHeader = document.getElementById("siteHeader");
+    window.addEventListener("scroll", () => {
+      siteHeader.style.boxShadow = window.scrollY > 12 ? "0 10px 28px rgba(0, 0, 0, 0.35)" : "none";
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    const groups = [
+      "الكل",
+      "جهات تطلب أو تعتمد STEP",
+      "الكليات والقطاعات الجامعية",
+      "التخصصات الجامعية والفرعية",
+      "الكليات والمعاهد العسكرية",
+      "الكليات التقنية والصناعية والمعاهد"
+    ];
+
+    const namesList = [
+      // جهات تطلب أو تعتمد STEP
+      { title: "جامعة الملك فهد للبترول والمعادن (KFUPM)", group: "جهات تطلب أو تعتمد STEP", hasStep: true, desc: "جهة جامعية تعتمد اختبارات اللغة الإنجليزية المعتمدة ومنها STEP (أو ما يعادلها) في مسارات القبول غير المستثناة وفق أدلة القبول الرسمية.", source: "دليل القبول الرسمي لجامعة الملك فهد للبترول والمعادن (KFUPM)." },
+      { title: "جامعة الملك عبدالعزيز (KAU)", group: "جهات تطلب أو تعتمد STEP", hasStep: true, desc: "جامعة تعتمد اختبار كفايات اللغة الإنجليزية (STEP) ضمن متطلبات أو معايير المفاضلة/اللغة لبعض البرامج والمسارات المعتمدة في لوائحها.", source: "أنظمة ولوائح القبول والدراسات العليا والبرامج النوعية في جامعة الملك عبدالعزيز." },
+
+      // الكليات والقطاعات الجامعية
+      { title: "الكليات الصحية والطبية", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "قطاع الكليات الصحية والطبية في الجامعات." },
+      { title: "كليات الطب والجراحة", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات الطب والجراحة في الجامعات." },
+      { title: "كليات طب الأسنان", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات طب الأسنان في الجامعات." },
+      { title: "كليات الصيدلة", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات الصيدلة في الجامعات." },
+      { title: "كليات العلوم الطبية التطبيقية", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات العلوم الطبية التطبيقية في الجامعات." },
+      { title: "كليات التمريض", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات التمريض في الجامعات." },
+      { title: "الكليات الهندسية والحاسبية", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "قطاع الكليات الهندسية والحاسبية في الجامعات." },
+      { title: "كليات الهندسة", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات الهندسة في الجامعات." },
+      { title: "كليات علوم الحاسب وتقنية المعلومات", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات علوم الحاسب وتقنية المعلومات في الجامعات." },
+      { title: "كليات الذكاء الاصطناعي وعلوم البيانات", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات الذكاء الاصطناعي وعلوم البيانات في الجامعات." },
+      { title: "كليات العلوم", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات العلوم الأساسية والتطبيقية في الجامعات." },
+      { title: "كليات إدارة الأعمال والاقتصاد", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات إدارة الأعمال والاقتصاد في الجامعات." },
+      { title: "كليات الشريعة والأنظمة والقانون", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات الشريعة والأنظمة والقانون في الجامعات." },
+      { title: "كليات الآداب والعلوم الإنسانية واللغات", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات الآداب والعلوم الإنسانية واللغات في الجامعات." },
+      { title: "كليات التربية", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات التربية في الجامعات." },
+      { title: "كليات العمارة والتصميم والفنون", group: "الكليات والقطاعات الجامعية", hasStep: false, desc: "كليات العمارة والتصميم والفنون في الجامعات." },
+
+      // التخصصات الجامعية والفرعية
+      { title: "الطب والجراحة (الباطنية، الجراحة العامة، طب الأطفال، طب الطوارئ، الأشعة، وغيرها حسب الخطط)", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الطب والجراحة ومساراته وفرعياته وفق الخطط الدراسية المعتمدة." },
+      { title: "طب الأسنان", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص طب الأسنان في الكليات الصحية." },
+      { title: "الصيدلة والصيدلة الإكلينيكية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الصيدلة والصيدلة الإكلينيكية." },
+      { title: "المختبرات الطبية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص المختبرات الطبية." },
+      { title: "العلاج الطبيعي", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص العلاج الطبيعي." },
+      { title: "العلاج الوظيفي", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص العلاج الوظيفي." },
+      { title: "الأشعة التشخيصية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الأشعة التشخيصية." },
+      { title: "التمريض", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التمريض." },
+      { title: "الصحة العامة", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الصحة العامة." },
+      { title: "التغذية الإكلينيكية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التغذية الإكلينيكية." },
+      { title: "البصريات / تقويم البصر", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص البصريات وتقويم البصر." },
+      { title: "الهندسة الكهربائية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الهندسة الكهربائية." },
+      { title: "الهندسة الميكانيكية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الهندسة الميكانيكية." },
+      { title: "الهندسة المدنية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الهندسة المدنية." },
+      { title: "الهندسة الكيميائية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الهندسة الكيميائية." },
+      { title: "الهندسة الصناعية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الهندسة الصناعية." },
+      { title: "الهندسة المعمارية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الهندسة المعمارية." },
+      { title: "الهندسة الطبية الحيوية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الهندسة الطبية الحيوية." },
+      { title: "هندسة الحاسب", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص هندسة الحاسب." },
+      { title: "علوم الحاسب", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص علوم الحاسب." },
+      { title: "هندسة البرمجيات", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص هندسة البرمجيات." },
+      { title: "الذكاء الاصطناعي", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الذكاء الاصطناعي." },
+      { title: "علوم البيانات", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص علوم البيانات." },
+      { title: "الأمن السيبراني", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الأمن السيبراني." },
+      { title: "نظم المعلومات", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص نظم المعلومات." },
+      { title: "الرياضيات", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الرياضيات." },
+      { title: "الفيزياء", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الفيزياء." },
+      { title: "الكيمياء", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الكيمياء." },
+      { title: "الأحياء", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الأحياء." },
+      { title: "الإحصاء", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الإحصاء." },
+      { title: "العلوم البيئية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص العلوم البيئية." },
+      { title: "إدارة الأعمال", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص إدارة الأعمال." },
+      { title: "المالية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص المالية." },
+      { title: "المحاسبة", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص المحاسبة." },
+      { title: "الاقتصاد", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الاقتصاد." },
+      { title: "التسويق", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التسويق." },
+      { title: "نظم المعلومات الإدارية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص نظم المعلومات الإدارية." },
+      { title: "الموارد البشرية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الموارد البشرية." },
+      { title: "سلاسل الإمداد واللوجستيات", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص سلاسل الإمداد واللوجستيات." },
+      { title: "القانون / الأنظمة", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص القانون والأنظمة." },
+      { title: "الشريعة والدراسات الإسلامية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الشريعة والدراسات الإسلامية." },
+      { title: "اللغة العربية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص اللغة العربية." },
+      { title: "اللغة الإنجليزية والترجمة", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص اللغة الإنجليزية والترجمة." },
+      { title: "علم النفس", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص علم النفس." },
+      { title: "علم الاجتماع", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص علم الاجتماع." },
+      { title: "الخدمة الاجتماعية", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الخدمة الاجتماعية." },
+      { title: "الإعلام والاتصال", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص الإعلام والاتصال." },
+      { title: "التاريخ والجغرافيا", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التاريخ والجغرافيا." },
+      { title: "التربية (الطفولة المبكرة، التربية الخاصة، وغيرها)", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التربية ومساراتها المعتمدة." },
+      { title: "العمارة والتخطيط العمراني", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص العمارة والتخطيط العمراني." },
+      { title: "التصميم الداخلي", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التصميم الداخلي." },
+      { title: "التصميم الجرافيكي", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التصميم الجرافيكي." },
+      { title: "التصميم الرقمي والفنون", group: "التخصصات الجامعية والفرعية", hasStep: false, desc: "تخصص التصميم الرقمي والفنون." },
+
+      // الكليات والمعاهد العسكرية
+      { title: "كلية الملك عبدالعزيز الحربية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "كلية عسكرية." },
+      { title: "كلية الملك فيصل الجوية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "كلية عسكرية." },
+      { title: "كلية الملك فهد البحرية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "كلية عسكرية." },
+      { title: "كلية الملك عبدالله للدفاع الجوي", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "كلية عسكرية." },
+      { title: "كلية الملك خالد العسكرية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "كلية عسكرية." },
+      { title: "كلية الملك فهد الأمنية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "كلية أمنية." },
+      { title: "كلية الأمير سلطان العسكرية للعلوم الصحية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "كلية عسكرية للعلوم الصحية." },
+      { title: "المعهد الملكي الفني للقوات البرية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "معهد فني عسكري." },
+      { title: "معهد الدراسات الفنية للقوات الجوية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "معهد فني عسكري." },
+      { title: "معهد الدراسات الفنية للقوات البحرية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "معهد فني عسكري." },
+      { title: "معهد قوات الدفاع الجوي", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "معهد عسكري." },
+      { title: "مركز ومدرسة قوة الصواريخ الاستراتيجية", group: "الكليات والمعاهد العسكرية", hasStep: false, desc: "مركز ومدرسة عسكرية." },
+
+      // الكليات التقنية والصناعية والمعاهد
+      { title: "الكليات التقنية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "كليات تقنية." },
+      { title: "الكليات التقنية التطبيقية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "كليات تقنية تطبيقية." },
+      { title: "الكليات التقنية التخصصية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "كليات تقنية تخصصية." },
+      { title: "الكليات التقنية العالمية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "كليات تقنية عالمية." },
+      { title: "الكليات الصناعية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "كليات صناعية." },
+      { title: "المعاهد الصناعية الثانوية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "معاهد صناعية ثانوية." },
+      { title: "معاهد الشراكات الاستراتيجية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "معاهد الشراكات الاستراتيجية." },
+      { title: "معاهد التدريب الأهلي", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "معاهد التدريب الأهلي." },
+      { title: "التقنية الكهربائية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال التقنية الكهربائية." },
+      { title: "التقنية الميكانيكية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال التقنية الميكانيكية." },
+      { title: "التقنية الإلكترونية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال التقنية الإلكترونية." },
+      { title: "تقنية الحاسب وتقنية المعلومات", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال تقنية الحاسب وتقنية المعلومات." },
+      { title: "التقنية المدنية والمعمارية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال التقنية المدنية والمعمارية." },
+      { title: "التقنية الكيميائية والغذاء والبيئة", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال التقنية الكيميائية والغذاء والبيئة." },
+      { title: "التقنية الإدارية والمالية والخدمية", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال التقنية الإدارية والمالية والخدمية." },
+      { title: "الضيافة والسياحة", group: "الكليات التقنية والصناعية والمعاهد", hasStep: false, desc: "مجال الضيافة والسياحة." }
+    ].map((item, idx) => ({ ...item, id: "item-" + idx }));
+
+    // اختبار تدرّجي من العام إلى الخاص
+    const stage1 = {
+      stage: "المرحلة 1 من 3 • تحديد المسار العام",
+      q: "ما المسار العام الذي يشدك أكثر في بداية استكشافك؟",
+      options: [
+        { label: "الجامعات والكليات والتخصصات الجامعية (بما فيها الجهات المرتبطة بـ STEP مثل البترول وعبدالعزيز)", branch: "uni", weights: { uni: 40, step: 30, mil: 10, tech: 20 } },
+        { label: "الكليات والمعاهد العسكرية", branch: "mil", weights: { mil: 55, tech: 15, uni: 15, step: 15 } },
+        { label: "الكليات التقنية والصناعية والمعاهد", branch: "tech", weights: { tech: 55, uni: 20, step: 15, mil: 10 } }
+      ]
+    };
+
+    const stage2 = {
+      uni: {
+        stage: "المرحلة 2 من 3 • تضييق التخصص الجامعي واللغة",
+        q: "في المسار الجامعي، أي توجه يهمك أكثر؟",
+        options: [
+          { label: "تخصصات أو جامعات تشترط أو تعتمد اختبارات لغة مثل STEP (مثل البترول أو عبدالعزيز)", weights: { step: 35, uni: 25, tech: 5, mil: 0 } },
+          { label: "تخصصات صحية، هندسية، حاسبية، إدارية، قانونية، إنسانية، أو تصميمية عامة", weights: { uni: 35, step: 15, tech: 10, mil: 0 } }
+        ]
+      },
+      mil: {
+        stage: "المرحلة 2 من 3 • تحديد طبيعة المسار العسكري",
+        q: "في المسار العسكري، ما الذي يهمك أكثر؟",
+        options: [
+          { label: "الكليات العسكرية والأمنية", weights: { mil: 35, uni: 10, step: 5, tech: 5 } },
+          { label: "المعاهد والمراكز الفنية والعسكرية المتخصصة", weights: { mil: 30, tech: 15, uni: 5, step: 5 } }
+        ]
+      },
+      tech: {
+        stage: "المرحلة 2 من 3 • تضييق المسار التقني والصناعي",
+        q: "في المجال التقني والصناعي والمهني، أي خيار أقرب لك؟",
+        options: [
+          { label: "الكليات التقنية والصناعية التطبيقية والتخصصية", weights: { tech: 35, uni: 15, step: 5, mil: 5 } },
+          { label: "المعاهد الصناعية الثانوية، الشراكات الاستراتيجية، أو التدريب الأهلي", weights: { tech: 35, uni: 10, step: 5, mil: 5 } }
+        ]
+      }
+    };
+
+    const stage3 = {
+      stage: "المرحلة 3 من 3 • التفضيل النهائي وحساب الاحتمالات",
+      q: "ما الذي تفضله أكثر عند ترتيب التخصصات والجهات لك؟",
+      options: [
+        { label: "مطابقة ميولي مع طبيعة الكليات والتخصصات والفرعيات", weights: { uni: 20, tech: 20, mil: 15, step: 15 } },
+        { label: "التدقيق في المتطلبات والاختبارات المؤهلة (مثل STEP) والبيانات الرسمية المؤكدة", weights: { step: 25, uni: 20, mil: 15, tech: 10 } }
+      ]
+    };
+
+    const categoryBuckets = [
+      { key: "step", label: "جهات تطلب أو تعتمد STEP", filter: "جهات تطلب أو تعتمد STEP" },
+      { key: "uni", label: "الكليات والتخصصات الجامعية", filter: "الكليات والقطاعات الجامعية" },
+      { key: "tech", label: "الكليات التقنية والصناعية والمعاهد", filter: "الكليات التقنية والصناعية والمعاهد" },
+      { key: "mil", label: "الكليات والمعاهد العسكرية", filter: "الكليات والمعاهد العسكرية" }
+    ];
+
+    let activeGroup = "الكل";
+    let searchQuery = "";
+    let qStep = 0;
+    let qBranch = "uni";
+    let bucketScores = { step: 0, uni: 0, tech: 0, mil: 0 };
+
+    function addBucketWeights(w) {
+      for (const [k, v] of Object.entries(w)) {
+        bucketScores[k] = (bucketScores[k] || 0) + v;
+      }
+    }
+
+    function answerQuiz(s, idx) {
+      if (s === 0) {
+        const opt = stage1.options[idx];
+        qBranch = opt.branch;
+        addBucketWeights(opt.weights);
+        qStep = 1;
+      } else if (s === 1) {
+        const opt = stage2[qBranch].options[idx];
+        addBucketWeights(opt.weights);
+        qStep = 2;
+      } else if (s === 2) {
+        const opt = stage3.options[idx];
+        addBucketWeights(opt.weights);
+        qStep = 3;
+      }
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      qStep = 0;
+      qBranch = "uni";
+      bucketScores = { step: 0, uni: 0, tech: 0, mil: 0 };
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      if (qStep < 3) {
+        const qObj = qStep === 0 ? stage1 : qStep === 1 ? stage2[qBranch] : stage3;
+        box.innerHTML = `
+          <div class="anim-step">
+            <span class="stage-pill">${qObj.stage}</span>
+            <div class="q-title">${qObj.q}</div>
+            <div class="options-grid">
+              ${qObj.options.map((opt, idx) => `
+                <button class="opt-btn" style="animation: fadeUpIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 0.05}s both;" onclick="answerQuiz(${qStep}, ${idx})">${opt.label}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const sum = Object.values(bucketScores).reduce((a, b) => a + b, 0) || 1;
+      const ordered = categoryBuckets
+        .map((b) => ({ ...b, prob: Number((((bucketScores[b.key] || 0) / sum) * 100).toFixed(1)) }))
+        .sort((a, b) => b.prob - a.prob);
+
+      box.innerHTML = `
+        <div class="anim-step">
+          <span class="stage-pill">النتائج المرتبة من الأعلى نسبة ملاءمة إلى الأقل</span>
+          <h3 style="font-size: 1.22rem; color: var(--gold); margin-bottom: 6px;">نسب واحتمالات الملاءمة التدرّجية</h3>
+          <p style="color: var(--muted); margin-bottom: 16px;">مرتبة من الأعلى نسبة إلى الأقل بناءً على إجاباتك من العام إلى الخاص.</p>
+          ${ordered.map((row, i) => `
+            <div class="prob-row" style="animation-delay: ${i * 0.06}s;">
+              <div class="prob-top">
+                <div>
+                  <span class="tag" style="margin-left: 6px;">#${i + 1}</span>
+                  <strong>${row.label}</strong>
+                </div>
+                <span class="prob-score">${row.prob}%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" data-w="${row.prob}"></div></div>
+              <button class="btn btn-outline" onclick="jumpToGroup('${row.filter}')">عرض عناصر هذا المسار</button>
+            </div>
+          `).join("")}
+          <div style="margin-top: 14px;">
+            <button class="btn btn-gold" onclick="resetQuiz()">إعادة الاختبار التدرّجي</button>
+          </div>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        box.querySelectorAll(".bar-fill").forEach((el) => {
+          el.style.width = `${el.dataset.w}%`;
+        });
+      });
+    }
+
+    function renderFilterBar() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = groups.map((g) => `
+        <button class="f-btn ${g === activeGroup ? "active" : ""}" onclick="selectGroup('${g.replace(/'/g, "\\'")}')">${g}</button>
+      `).join("");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const term = searchQuery.trim().toLowerCase();
+
+      const filtered = namesList.filter((item) => {
+        const groupMatch = activeGroup === "الكل" || item.group === activeGroup;
+        const textMatch =
+          !term ||
+          item.title.toLowerCase().includes(term) ||
+          item.group.toLowerCase().includes(term) ||
+          (item.hasStep && "step ستيب".includes(term));
+        return groupMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel"><p style="color: var(--muted);">لا توجد نتائج مطابقة للبحث الحالي.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => `
+        <article class="card" style="animation-delay: ${Math.min(idx, 8) * 0.03}s;">
+          <div>
+            <div class="meta-line">
+              <span class="tag">${item.group}</span>
+              ${item.hasStep ? `<span class="step-badge">STEP</span>` : `<span class="status-unverified">بانتظار اعتماد البيانات الرسمية المؤكدة</span>`}
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <button class="btn btn-outline" onclick="openDetails('${item.id}')">التفاصيل وحالة البيانات</button>
+        </article>
+      `).join("");
+    }
+
+    function openDetails(id) {
+      const item = namesList.find((x) => x.id === id);
+      if (!item) return;
+
+      document.getElementById("mGroup").textContent = item.group;
+      document.getElementById("mTitle").textContent = item.title;
+      document.getElementById("mDesc").textContent = item.desc;
+      document.getElementById("mStepAndScores").textContent = item.hasStep
+        ? "هذه الجهة تعتمد اختبار STEP (أو ما يعادله من اختبارات اللغة المعتمدة) في مسارات أو برامج محددة وفق أدلتها الرسمية. أما الدرجات الموزونة أو درجات القبول التفصيلية غير المؤكدة رسمياً بنسبة 100% فلا تُدرج تخميناً وتبقى بانتظار الاعتماد الرسمي."
+        : "الدرجات الموزونة والاختبارات المؤهلة والدرجات المهمة: بانتظار إدخال البيانات الرسمية المؤكدة بنسبة 100% دون أي أرقام أو معلومات تخمينية.";
+      document.getElementById("mSource").textContent =
+        item.source || "يُعتمد بعد التحقق المباشر من المصادر الرسمية للجهة دون أي عشوائية.";
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDetails() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function updateCalc() {
+      const q = Math.max(0, Math.min(100, parseFloat(document.getElementById("inQudrat").value) || 0));
+      const t = Math.max(0, Math.min(100, parseFloat(document.getElementById("inTahsili").value) || 0));
+      const s = Math.max(0, Math.min(100, parseFloat(document.getElementById("inSchool").value) || 0));
+      const wq = Math.max(0, parseFloat(document.getElementById("wQudrat").value) || 0);
+      const wt = Math.max(0, parseFloat(document.getElementById("wTahsili").value) || 0);
+      const ws = Math.max(0, parseFloat(document.getElementById("wSchool").value) || 0);
+      const sumW = wq + wt + ws;
+
+      const resEl = document.getElementById("calcResult");
+      const stEl = document.getElementById("calcStatus");
+
+      if (sumW <= 0) {
+        resEl.textContent = "0.00%";
+        stEl.textContent = "مجموع الأوزان يساوي 0%";
+        return;
+      }
+
+      const val = (q * wq + t * wt + s * ws) / sumW;
+      resEl.textContent = `${val.toFixed(2)}%`;
+      stEl.textContent = Math.round(sumW) === 100 ? "مجموع الأوزان: 100%" : `مجموع الأوزان المدخلة: ${sumW}% (تمت المعايرة على 100%)`;
+    }
+
+    window.answerQuiz = answerQuiz;
+    window.resetQuiz = resetQuiz;
+    window.selectGroup = function (g) {
+      activeGroup = g;
+      renderFilterBar();
+      renderCards();
+    };
+    window.jumpToGroup = function (g) {
+      activeGroup = g;
+      renderFilterBar();
+      renderCards();
+      document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+    };
+    window.openDetails = openDetails;
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeDetails);
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeDetails();
+    });
+
+    document.getElementById("recalcBtn").addEventListener("click", updateCalc);
+    ["inQudrat", "inTahsili", "inSchool", "wQudrat", "wTahsili", "wSchool"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCalc);
+    });
+
+    renderQuiz();
+    renderFilterBar();
+    renderCards();
+    updateCalc();
+  </script>
+</body>
+</html>
